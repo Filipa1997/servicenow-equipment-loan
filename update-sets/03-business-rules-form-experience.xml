@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?><unload unload_date="2026-11-27 11:15:46">
+<sys_remote_update_set action="INSERT_OR_UPDATE">
+<application display_value="Equipment Loan">bea41a2093f49f100195f85bdd03d61b</application>
+<application_name>Equipment Loan</application_name>
+<application_scope>x_2138903_equipm_0</application_scope>
+<application_version>1.0.0</application_version>
+<collisions/>
+<commit_date/>
+<deleted/>
+<description/>
+<inserted/>
+<name>Equipment Loan - Phase 3</name>
+<origin_sys_id/>
+<parent display_value=""/>
+<release_date/>
+<remote_base_update_set display_value=""/>
+<remote_parent_id/>
+<remote_sys_id>e7067d2593bc93100195f85bdd03d647</remote_sys_id>
+<state>loaded</state>
+<summary/>
+<sys_class_name>sys_remote_update_set</sys_class_name>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-11-27 11:15:45</sys_created_on>
+<sys_id>5816397d93f817100195f85bdd03d69f</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-11-27 11:15:45</sys_updated_on>
+<update_set display_value=""/>
+<update_source display_value=""/>
+<updated/>
+</sys_remote_update_set>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Equipment Loan">bea41a2093f49f100195f85bdd03d61b</application>
+<category>customer</category>
+<comments/>
+<name>sys_ui_policy_action_208739e593bc93100195f85bdd03d600</name>
+<payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_policy_action"><sys_ui_policy_action action="INSERT_OR_UPDATE"><cleared>false</cleared><disabled>ignore</disabled><field>actual_return_date</field><field_message/><field_message_type>none</field_message_type><mandatory>ignore</mandatory><sys_class_name>sys_ui_policy_action</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-11-26 16:44:01</sys_created_on><sys_id>208739e593bc93100195f85bdd03d600</sys_id><sys_mod_count>0</sys_mod_count><sys_name>actual_return_date</sys_name><sys_package display_value="Equipment Loan" source="x_2138903_equipm_0">bea41a2093f49f100195f85bdd03d61b</sys_package><sys_policy/><sys_scope display_value="Equipment Loan">bea41a2093f49f100195f85bdd03d61b</sys_scope><sys_update_name>sys_ui_policy_action_208739e593bc93100195f85bdd03d600</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-11-26 16:44:01</sys_updated_on><table>x_2138903_equipm_0_loan</table><ui_policy display_value="Show actual return date when loan is returned">c737fda593bc93100195f85bdd03d6d4</ui_policy><value/><value_action>ignore</value_action><visible>true</visible></sys_ui_policy_action><sys_translated_text action="delete_multiple" query="documentkey=208739e593bc93100195f85bdd03d600"/></record_update>]]></payload>
+<payload_hash>-2054692293</payload_hash>
+<remote_update_set display_value="Equipment Loan - Phase 3">5816397d93f817100195f85bdd03d69f</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-11-27 11:15:45</sys_created_on>
+<sys_id>1816397d93f817100195f85bdd03d6a0</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_recorded_at>1a218be1a080000001</sys_recorded_at>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-11-27 11:15:45</sys_updated_on>
+<table>x_2138903_equipm_0_loan</table>
+<target_name>actual_return_date</target_name>
+<type>UI Policy Action</type>
+<update_domain>global</update_domain>
+<update_guid>1f9779e5f6bc9310be0a02958c941d20</update_guid>
+<update_guid_history>1f9779e5f6bc9310be0a02958c941d20:-2054692293</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Equipment Loan">bea41a2093f49f100195f85bdd03d61b</application>
+<category>customer</category>
+<comments/>
+<name>sys_ui_policy_c737fda593bc93100195f85bdd03d6d4</name>
+<payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sys_ui_policy"&gt;&lt;sys_ui_policy action="INSERT_OR_UPDATE"&gt;&lt;active&gt;true&lt;/active&gt;&lt;conditions table="x_2138903_equipm_0_loan"&gt;state=returned^EQ&lt;item display_value="Returned" endquery="false" field="state" goto="false" newquery="false" operator="=" or="false" value="returned"/&gt;&lt;item endquery="true" field="" goto="false" newquery="false" operator="=" or="false" value=""/&gt;&lt;/conditions&gt;&lt;description/&gt;&lt;global&gt;true&lt;/global&gt;&lt;inherit&gt;false&lt;/inherit&gt;&lt;isolate_script&gt;true&lt;/isolate_script&gt;&lt;model_id/&gt;&lt;model_table/&gt;&lt;on_load&gt;true&lt;/on_load&gt;&lt;order&gt;100&lt;/order&gt;&lt;reverse_if_false&gt;true&lt;/reverse_if_false&gt;&lt;run_scripts&gt;false&lt;/run_scripts&gt;&lt;script_false&gt;&lt;![CDATA[function onCondition() {
+
+}]]&gt;&lt;/script_false&gt;&lt;script_true&gt;&lt;![CDATA[function onCondition() {
+
+}]]&gt;&lt;/script_true&gt;&lt;set_values/&gt;&lt;short_description&gt;Show actual return date when loan is returned&lt;/short_description&gt;&lt;sys_class_name&gt;sys_ui_policy&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-11-26 16:43:14&lt;/sys_created_on&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path&gt;/&lt;/sys_domain_path&gt;&lt;sys_id&gt;c737fda593bc93100195f85bdd03d6d4&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;Show actual return date when loan is returned&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="Equipment Loan" source="x_2138903_equipm_0"&gt;bea41a2093f49f100195f85bdd03d61b&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Equipment Loan"&gt;bea41a2093f49f100195f85bdd03d61b&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_ui_policy_c737fda593bc93100195f85bdd03d6d4&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-11-26 16:43:14&lt;/sys_updated_on&gt;&lt;table&gt;x_2138903_equipm_0_loan&lt;/table&gt;&lt;ui_type&gt;0&lt;/ui_type&gt;&lt;view/&gt;&lt;/sys_ui_policy&gt;&lt;/record_update&gt;</payload>
+<payload_hash>257155093</payload_hash>
+<remote_update_set display_value="Equipment Loan - Phase 3">5816397d93f817100195f85bdd03d69f</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-11-27 11:15:45</sys_created_on>
+<sys_id>5c16397d93f817100195f85bdd03d6a0</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_recorded_at>1a218bd62990000001</sys_recorded_at>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-11-27 11:15:45</sys_updated_on>
+<table>x_2138903_equipm_0_loan</table>
+<target_name>Show actual return date when loan is returned</target_name>
+<type>UI Policy</type>
+<update_domain>global</update_domain>
+<update_guid>b36771e505bc93105c7539a3cd361685</update_guid>
+<update_guid_history>b36771e505bc93105c7539a3cd361685:257155093</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Equipment Loan">bea41a2093f49f100195f85bdd03d61b</application>
+<category>customer</category>
+<comments/>
+<name>sys_script_client_1e88f56993bc93100195f85bdd03d625</name>
+<payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sys_script_client"&gt;&lt;sys_script_client action="INSERT_OR_UPDATE"&gt;&lt;active&gt;true&lt;/active&gt;&lt;applies_extended&gt;false&lt;/applies_extended&gt;&lt;condition/&gt;&lt;description/&gt;&lt;field&gt;equipment&lt;/field&gt;&lt;global&gt;true&lt;/global&gt;&lt;isolate_script&gt;true&lt;/isolate_script&gt;&lt;messages/&gt;&lt;name&gt;Check equipment availability on change&lt;/name&gt;&lt;order/&gt;&lt;script&gt;&lt;![CDATA[function onChange(control, oldValue, newValue, isLoading, isTemplate) {
+    if (isLoading || isTemplate) { // Ignora o carregamento inicial e a aplicação de um template.
+        return;
+    }
+
+    g_form.hideFieldMsg('equipment', true); // Limpa os avisos anteriores junto ao campo Equipment.
+
+    if (!newValue) { // Se apagaste a seleção, já não há equipamento para verificar.
+        return;
+    }
+
+    g_form.getReference('equipment', function(equipment) { // Pede o registo do equipamento selecionado.
+        if (g_form.getValue('equipment') !== newValue) { // Confirma que ainda tens o mesmo equipamento selecionado.
+            return; // Ignora a resposta se entretanto escolheste outro portátil.
+        }
+
+        if (!equipment || !equipment.getValue('status')) { // Verifica se foi possível ler o estado.
+            g_form.showFieldMsg('equipment', 'Could not verify equipment availability.', 'info');
+            return;
+        }
+
+        if (equipment.getValue('status') !== 'Available') { // Compara com o valor exato que confirmaste no XML.
+            g_form.showFieldMsg('equipment', 'This equipment is unavailable for a new loan.', 'error');
+        }
+    });
+}]]&gt;&lt;/script&gt;&lt;sys_class_name&gt;sys_script_client&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-11-26 16:49:01&lt;/sys_created_on&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path&gt;/&lt;/sys_domain_path&gt;&lt;sys_id&gt;1e88f56993bc93100195f85bdd03d625&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;Check equipment availability on change&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="Equipment Loan" source="x_2138903_equipm_0"&gt;bea41a2093f49f100195f85bdd03d61b&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Equipment Loan"&gt;bea41a2093f49f100195f85bdd03d61b&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_script_client_1e88f56993bc93100195f85bdd03d625&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-11-26 16:49:01&lt;/sys_updated_on&gt;&lt;table&gt;x_2138903_equipm_0_loan&lt;/table&gt;&lt;type&gt;onChange&lt;/type&gt;&lt;ui_type&gt;0&lt;/ui_type&gt;&lt;view/&gt;&lt;/sys_script_client&gt;&lt;/record_update&gt;</payload>
+<payload_hash>597683935</payload_hash>
+<remote_update_set display_value="Equipment Loan - Phase 3">5816397d93f817100195f85bdd03d69f</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-11-27 11:15:45</sys_created_on>
+<sys_id>9c16397d93f817100195f85bdd03d69f</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_recorded_at>1a218c2afb00000001</sys_recorded_at>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-11-27 11:15:45</sys_updated_on>
+<table>x_2138903_equipm_0_loan</table>
+<target_name>Check equipment availability on change</target_name>
+<type>Client Script</type>
+<update_domain>global</update_domain>
+<update_guid>e4c87d69cfbc93102fbe547afcbb7c99</update_guid>
+<update_guid_history>e4c87d69cfbc93102fbe547afcbb7c99:597683935</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Equipment Loan">bea41a2093f49f100195f85bdd03d61b</application>
+<category>customer</category>
+<comments/>
+<name>sys_ui_action_187971e993bc93100195f85bdd03d6c7</name>
+<payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sys_ui_action"&gt;&lt;sys_ui_action action="INSERT_OR_UPDATE"&gt;&lt;action_name&gt;register_return&lt;/action_name&gt;&lt;active&gt;true&lt;/active&gt;&lt;client&gt;false&lt;/client&gt;&lt;client_script_v2&gt;&lt;![CDATA[function onClick(g_form) {
+
+}]]&gt;&lt;/client_script_v2&gt;&lt;comments/&gt;&lt;condition&gt;current.getValue('state') === 'on_loan' &amp;amp;&amp;amp; current.canWrite()&lt;/condition&gt;&lt;form_action&gt;true&lt;/form_action&gt;&lt;form_button&gt;true&lt;/form_button&gt;&lt;form_button_icon/&gt;&lt;form_button_v2&gt;false&lt;/form_button_v2&gt;&lt;form_context_menu&gt;false&lt;/form_context_menu&gt;&lt;form_link&gt;false&lt;/form_link&gt;&lt;form_menu_button_v2&gt;false&lt;/form_menu_button_v2&gt;&lt;form_style/&gt;&lt;format_for_configurable_workspace&gt;false&lt;/format_for_configurable_workspace&gt;&lt;hint/&gt;&lt;isolate_script&gt;false&lt;/isolate_script&gt;&lt;list_action&gt;false&lt;/list_action&gt;&lt;list_banner_button&gt;false&lt;/list_banner_button&gt;&lt;list_button&gt;false&lt;/list_button&gt;&lt;list_button_icon/&gt;&lt;list_choice&gt;false&lt;/list_choice&gt;&lt;list_context_menu&gt;false&lt;/list_context_menu&gt;&lt;list_link&gt;false&lt;/list_link&gt;&lt;list_save_with_form_button&gt;false&lt;/list_save_with_form_button&gt;&lt;list_style/&gt;&lt;messages/&gt;&lt;name&gt;Register return&lt;/name&gt;&lt;onclick/&gt;&lt;order&gt;100&lt;/order&gt;&lt;script&gt;&lt;![CDATA[current.setValue('state', 'returned'); // Muda o estado da Loan para Returned.
+
+if (current.update()) { // Grava a alteração e executa as Business Rules da tabela Loan.
+    gs.addInfoMessage('Loan marked as returned.'); // Confirma a gravação da Loan.
+} else {
+    gs.addErrorMessage('The return could not be saved.'); // Avisa se a gravação falhar.
+}
+
+action.setRedirectURL(current); // Volta a abrir a mesma Loan para veres o resultado.]]&gt;&lt;/script&gt;&lt;show_form_icon_only&gt;false&lt;/show_form_icon_only&gt;&lt;show_insert&gt;false&lt;/show_insert&gt;&lt;show_list_icon_only&gt;false&lt;/show_list_icon_only&gt;&lt;show_multiple_update&gt;false&lt;/show_multiple_update&gt;&lt;show_query&gt;false&lt;/show_query&gt;&lt;show_update&gt;true&lt;/show_update&gt;&lt;sys_class_name&gt;sys_ui_action&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-11-26 16:53:38&lt;/sys_created_on&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path&gt;/&lt;/sys_domain_path&gt;&lt;sys_id&gt;187971e993bc93100195f85bdd03d6c7&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;Register return&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="Equipment Loan" source="x_2138903_equipm_0"&gt;bea41a2093f49f100195f85bdd03d61b&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Equipment Loan"&gt;bea41a2093f49f100195f85bdd03d61b&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_ui_action_187971e993bc93100195f85bdd03d6c7&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-11-26 16:53:38&lt;/sys_updated_on&gt;&lt;table&gt;x_2138903_equipm_0_loan&lt;/table&gt;&lt;ui11_compatible&gt;true&lt;/ui11_compatible&gt;&lt;ui16_compatible&gt;false&lt;/ui16_compatible&gt;&lt;/sys_ui_action&gt;&lt;/record_update&gt;</payload>
+<payload_hash>-1285632386</payload_hash>
+<remote_update_set display_value="Equipment Loan - Phase 3">5816397d93f817100195f85bdd03d69f</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-11-27 11:15:45</sys_created_on>
+<sys_id>d016397d93f817100195f85bdd03d6a0</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_recorded_at>1a218c6e9ee0000001</sys_recorded_at>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-11-27 11:15:45</sys_updated_on>
+<table>x_2138903_equipm_0_loan</table>
+<target_name>Register return</target_name>
+<type>UI Action</type>
+<update_domain>global</update_domain>
+<update_guid>58d93de90ebc9310edfb6e68366b11a5</update_guid>
+<update_guid_history>58d93de90ebc9310edfb6e68366b11a5:-1285632386</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+</unload>

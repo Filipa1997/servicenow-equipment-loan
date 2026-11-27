@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="UTF-8"?><unload unload_date="2026-11-27 11:15:36">
+<sys_remote_update_set action="INSERT_OR_UPDATE">
+<application display_value="Equipment Loan">bea41a2093f49f100195f85bdd03d61b</application>
+<application_name>Equipment Loan</application_name>
+<application_scope>x_2138903_equipm_0</application_scope>
+<application_version>1.0.0</application_version>
+<collisions/>
+<commit_date/>
+<deleted/>
+<description/>
+<inserted/>
+<name>Equipment Loan - Phase 2-day 2</name>
+<origin_sys_id/>
+<parent display_value=""/>
+<release_date/>
+<remote_base_update_set display_value=""/>
+<remote_parent_id/>
+<remote_sys_id>f1e62d29933c93100195f85bdd03d6ad</remote_sys_id>
+<state>loaded</state>
+<summary/>
+<sys_class_name>sys_remote_update_set</sys_class_name>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-11-27 11:15:35</sys_created_on>
+<sys_id>4a0679f193f817100195f85bdd03d651</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-11-27 11:15:35</sys_updated_on>
+<update_set display_value=""/>
+<update_source display_value=""/>
+<updated/>
+</sys_remote_update_set>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Equipment Loan">bea41a2093f49f100195f85bdd03d61b</application>
+<category>customer</category>
+<comments/>
+<name>sys_script_9b1da9ad933c93100195f85bdd03d62a</name>
+<payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sys_script"&gt;&lt;sys_script action="INSERT_OR_UPDATE"&gt;&lt;abort_action&gt;false&lt;/abort_action&gt;&lt;access&gt;package_private&lt;/access&gt;&lt;action_delete&gt;false&lt;/action_delete&gt;&lt;action_insert&gt;false&lt;/action_insert&gt;&lt;action_query&gt;false&lt;/action_query&gt;&lt;action_update&gt;true&lt;/action_update&gt;&lt;active&gt;true&lt;/active&gt;&lt;add_message&gt;false&lt;/add_message&gt;&lt;advanced&gt;true&lt;/advanced&gt;&lt;change_fields&gt;false&lt;/change_fields&gt;&lt;client_callable&gt;false&lt;/client_callable&gt;&lt;collection&gt;x_2138903_equipm_0_loan&lt;/collection&gt;&lt;condition/&gt;&lt;description/&gt;&lt;execute_function&gt;false&lt;/execute_function&gt;&lt;filter_condition table="x_2138903_equipm_0_loan"&gt;stateVALCHANGES^EQ&lt;item endquery="false" field="state" goto="false" newquery="false" operator="VALCHANGES" or="false" value=""/&gt;&lt;item endquery="true" field="" goto="false" newquery="false" operator="=" or="false" value=""/&gt;&lt;/filter_condition&gt;&lt;is_rest&gt;false&lt;/is_rest&gt;&lt;message/&gt;&lt;name&gt;Sync equipment status&lt;/name&gt;&lt;order&gt;100&lt;/order&gt;&lt;priority&gt;100&lt;/priority&gt;&lt;rest_method/&gt;&lt;rest_method_text/&gt;&lt;rest_service/&gt;&lt;rest_service_text/&gt;&lt;rest_variables/&gt;&lt;role_conditions/&gt;&lt;script&gt;&lt;![CDATA[(function executeRule(current, previous) { // Corre depois de a alteração da Loan ser gravada.
+    var newState = current.getValue('state'); // Lê o novo estado da Loan.
+    var oldState = previous.getValue('state'); // Lê o estado anterior da Loan.
+    var equipmentStatus; // Guarda o valor que vamos escrever no campo status da Equipment.
+
+    if (newState === 'on_loan') { // A Loan passou para On loan.
+        equipmentStatus = 'on_loan'; // Usa aqui o Value de On loan da tabela Equipment.
+    } else if (oldState === 'on_loan' &amp;&amp; newState === 'returned') { // A Loan passou de On loan para Returned.
+        equipmentStatus = 'Available'; // Valor exato confirmado no XML do TEST-001.
+    } else { // Qualquer outra mudança, como a aprovação do pedido.
+        return; // Termina sem alterar o equipamento.
+    }
+
+    var equipmentId = current.getValue('equipment'); // Obtém o sys_id do equipamento selecionado na Loan.
+    var equipment = new GlideRecord('x_2138903_equipm_0_equipment'); // Prepara a consulta à tabela Equipment.
+
+    if (!equipment.get(equipmentId)) { // Procura o equipamento pelo sys_id.
+        gs.addErrorMessage('Loan saved, but the linked equipment could not be found.');
+        return; // Termina se o equipamento não foi encontrado.
+    }
+
+    equipment.setValue('status', equipmentStatus); // Escreve o novo valor no campo status da Equipment.
+    if (!equipment.update()) { // Grava o equipamento e verifica se a gravação falhou.
+        gs.addErrorMessage('Loan saved, but the equipment status could not be updated.');
+    }
+})(current, previous);]]&gt;&lt;/script&gt;&lt;sys_class_name&gt;sys_script&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-11-26 15:59:36&lt;/sys_created_on&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path&gt;/&lt;/sys_domain_path&gt;&lt;sys_id&gt;9b1da9ad933c93100195f85bdd03d62a&lt;/sys_id&gt;&lt;sys_mod_count&gt;1&lt;/sys_mod_count&gt;&lt;sys_name&gt;Sync equipment status&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="Equipment Loan" source="x_2138903_equipm_0"&gt;bea41a2093f49f100195f85bdd03d61b&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Equipment Loan"&gt;bea41a2093f49f100195f85bdd03d61b&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_script_9b1da9ad933c93100195f85bdd03d62a&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-11-26 16:26:39&lt;/sys_updated_on&gt;&lt;template/&gt;&lt;when&gt;after&lt;/when&gt;&lt;/sys_script&gt;&lt;sys_translated_text action="delete_multiple" query="documentkey=9b1da9ad933c93100195f85bdd03d62a"/&gt;&lt;/record_update&gt;</payload>
+<payload_hash>-621623953</payload_hash>
+<remote_update_set display_value="Equipment Loan - Phase 2-day 2">4a0679f193f817100195f85bdd03d651</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-11-27 11:15:35</sys_created_on>
+<sys_id>0a0679f193f817100195f85bdd03d652</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_recorded_at>1a218ae358a0000001</sys_recorded_at>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-11-27 11:15:35</sys_updated_on>
+<table>x_2138903_equipm_0_loan</table>
+<target_name>Sync equipment status</target_name>
+<type>Business Rule</type>
+<update_domain>global</update_domain>
+<update_guid>45a3352197bc931069ca98b65501ae1a</update_guid>
+<update_guid_history>45a3352197bc931069ca98b65501ae1a:-621623953,747d2d25437c93103fa141b1dad23d23:444894415</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Equipment Loan">bea41a2093f49f100195f85bdd03d61b</application>
+<category>customer</category>
+<comments/>
+<name>sys_script_e9e82d61933c93100195f85bdd03d641</name>
+<payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sys_script"&gt;&lt;sys_script action="INSERT_OR_UPDATE"&gt;&lt;abort_action&gt;false&lt;/abort_action&gt;&lt;access&gt;package_private&lt;/access&gt;&lt;action_delete&gt;false&lt;/action_delete&gt;&lt;action_insert&gt;true&lt;/action_insert&gt;&lt;action_query&gt;false&lt;/action_query&gt;&lt;action_update&gt;true&lt;/action_update&gt;&lt;active&gt;true&lt;/active&gt;&lt;add_message&gt;false&lt;/add_message&gt;&lt;advanced&gt;true&lt;/advanced&gt;&lt;change_fields&gt;false&lt;/change_fields&gt;&lt;client_callable&gt;false&lt;/client_callable&gt;&lt;collection&gt;x_2138903_equipm_0_equipment&lt;/collection&gt;&lt;condition/&gt;&lt;description/&gt;&lt;execute_function&gt;false&lt;/execute_function&gt;&lt;filter_condition/&gt;&lt;is_rest&gt;false&lt;/is_rest&gt;&lt;message/&gt;&lt;name&gt;	Prevent duplicate equipment serial numb&lt;/name&gt;&lt;order&gt;100&lt;/order&gt;&lt;priority&gt;100&lt;/priority&gt;&lt;rest_method/&gt;&lt;rest_method_text/&gt;&lt;rest_service/&gt;&lt;rest_service_text/&gt;&lt;rest_variables/&gt;&lt;role_conditions/&gt;&lt;script&gt;&lt;![CDATA[(function executeRule(current, previous) { // current é o equipamento que estás a criar ou a editar.
+
+    var serialField = 'serial_number'; // Nome técnico do campo que guarda o número de série.
+    var serial = current.getValue(serialField); // Lê o número de série introduzido no formulário.
+
+    if (!serial) { // Se o campo estiver vazio, não há número de série para comparar.
+        return; // Termina esta regra. A obrigatoriedade do campo pode ser definida no próprio campo.
+    } // Fim da verificação do valor vazio.
+
+    var otherEquipment = new GlideRecord('x_2138903_equipm_0_equipment'); // Prepara uma pesquisa na tabela Equipment.
+    otherEquipment.addQuery(serialField, serial); // Procura equipamentos com este número de série.
+
+    if (current.operation() === 'update') { // Se estamos a editar, o equipamento já existe na tabela.
+        otherEquipment.addQuery('sys_id', '!=', current.getUniqueValue()); // Exclui da pesquisa o equipamento que estamos a editar.
+    } // Fim do filtro específico da edição.
+
+    otherEquipment.setLimit(1); // Basta encontrar um equipamento com o mesmo número.
+    otherEquipment.query(); // Executa a pesquisa com os filtros acima.
+
+    if (otherEquipment.hasNext()) { // Se encontrou um resultado, o número já pertence a outro equipamento.
+        gs.addErrorMessage('Another piece of equipment already has this serial number.'); // Explica o erro no formulário.
+        current.setAbortAction(true); // Impede a gravação do duplicado.
+    } // Fim da verificação de duplicados.
+
+})(current, previous); // Executa a regra com os registos fornecidos pelo ServiceNow.]]&gt;&lt;/script&gt;&lt;sys_class_name&gt;sys_script&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-11-26 15:48:57&lt;/sys_created_on&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path&gt;/&lt;/sys_domain_path&gt;&lt;sys_id&gt;e9e82d61933c93100195f85bdd03d641&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;	Prevent duplicate equipment serial numb&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="Equipment Loan" source="x_2138903_equipm_0"&gt;bea41a2093f49f100195f85bdd03d61b&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Equipment Loan"&gt;bea41a2093f49f100195f85bdd03d61b&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_script_e9e82d61933c93100195f85bdd03d641&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-11-26 15:48:57&lt;/sys_updated_on&gt;&lt;template/&gt;&lt;when&gt;before&lt;/when&gt;&lt;/sys_script&gt;&lt;sys_translated_text action="delete_multiple" query="documentkey=e9e82d61933c93100195f85bdd03d641"/&gt;&lt;/record_update&gt;</payload>
+<payload_hash>1365769374</payload_hash>
+<remote_update_set display_value="Equipment Loan - Phase 2-day 2">4a0679f193f817100195f85bdd03d651</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-11-27 11:15:35</sys_created_on>
+<sys_id>4e0679f193f817100195f85bdd03d652</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_recorded_at>1a2188bafcd0000001</sys_recorded_at>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-11-27 11:15:35</sys_updated_on>
+<table>x_2138903_equipm_0_equipment</table>
+<target_name>	Prevent duplicate equipment serial numb</target_name>
+<type>Business Rule</type>
+<update_domain>global</update_domain>
+<update_guid>e00b2521927c931039fa25ddb8c0454f</update_guid>
+<update_guid_history>e00b2521927c931039fa25ddb8c0454f:1365769374</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Equipment Loan">bea41a2093f49f100195f85bdd03d61b</application>
+<category>customer</category>
+<comments/>
+<name>sys_script_f24ca521937c93100195f85bdd03d629</name>
+<payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sys_script"&gt;&lt;sys_script action="INSERT_OR_UPDATE"&gt;&lt;abort_action&gt;false&lt;/abort_action&gt;&lt;access&gt;package_private&lt;/access&gt;&lt;action_delete&gt;false&lt;/action_delete&gt;&lt;action_insert&gt;false&lt;/action_insert&gt;&lt;action_query&gt;false&lt;/action_query&gt;&lt;action_update&gt;true&lt;/action_update&gt;&lt;active&gt;true&lt;/active&gt;&lt;add_message&gt;false&lt;/add_message&gt;&lt;advanced&gt;true&lt;/advanced&gt;&lt;change_fields&gt;false&lt;/change_fields&gt;&lt;client_callable&gt;false&lt;/client_callable&gt;&lt;collection&gt;x_2138903_equipm_0_loan&lt;/collection&gt;&lt;condition/&gt;&lt;description/&gt;&lt;execute_function&gt;false&lt;/execute_function&gt;&lt;filter_condition table="x_2138903_equipm_0_loan"&gt;stateCHANGESFROMon_loan^stateCHANGESTOreturned^actual_return_dateISEMPTY^EQ&lt;item display_value="On loan" endquery="false" field="state" goto="false" newquery="false" operator="CHANGESFROM" or="false" value="on_loan"/&gt;&lt;item display_value="Returned" endquery="false" field="state" goto="false" newquery="false" operator="CHANGESTO" or="false" value="returned"/&gt;&lt;item endquery="false" field="actual_return_date" goto="false" newquery="false" operator="ISEMPTY" or="false" value=""/&gt;&lt;item endquery="true" field="" goto="false" newquery="false" operator="=" or="false" value=""/&gt;&lt;/filter_condition&gt;&lt;is_rest&gt;false&lt;/is_rest&gt;&lt;message/&gt;&lt;name&gt;Set actual return date&lt;/name&gt;&lt;order&gt;100&lt;/order&gt;&lt;priority&gt;100&lt;/priority&gt;&lt;rest_method/&gt;&lt;rest_method_text/&gt;&lt;rest_service/&gt;&lt;rest_service_text/&gt;&lt;rest_variables/&gt;&lt;role_conditions/&gt;&lt;script&gt;&lt;![CDATA[(function executeRule(current, previous) { // current é o empréstimo cuja devolução estás a registar.
+    var now = new GlideDateTime(); // Obtém a data e a hora atuais.
+    var today = now.getLocalDate(); // Obtém apenas a data, no fuso horário do utilizador.
+    current.setValue('actual_return_date', today.getValue()); // Guarda essa data no campo Actual return date.
+})(current, previous); // A regra termina e a plataforma continua a gravar a Loan.]]&gt;&lt;/script&gt;&lt;sys_class_name&gt;sys_script&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-11-26 15:57:16&lt;/sys_created_on&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path&gt;/&lt;/sys_domain_path&gt;&lt;sys_id&gt;f24ca521937c93100195f85bdd03d629&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;Set actual return date&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="Equipment Loan" source="x_2138903_equipm_0"&gt;bea41a2093f49f100195f85bdd03d61b&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Equipment Loan"&gt;bea41a2093f49f100195f85bdd03d61b&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_script_f24ca521937c93100195f85bdd03d629&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-11-26 15:57:16&lt;/sys_updated_on&gt;&lt;template/&gt;&lt;when&gt;before&lt;/when&gt;&lt;/sys_script&gt;&lt;sys_translated_text action="delete_multiple" query="documentkey=f24ca521937c93100195f85bdd03d629"/&gt;&lt;/record_update&gt;</payload>
+<payload_hash>-887462755</payload_hash>
+<remote_update_set display_value="Equipment Loan - Phase 2-day 2">4a0679f193f817100195f85bdd03d651</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-11-27 11:15:35</sys_created_on>
+<sys_id>820679f193f817100195f85bdd03d653</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_recorded_at>1a218934e020000001</sys_recorded_at>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-11-27 11:15:35</sys_updated_on>
+<table>x_2138903_equipm_0_loan</table>
+<target_name>Set actual return date</target_name>
+<type>Business Rule</type>
+<update_domain>global</update_domain>
+<update_guid>a2ece92524f893109b8d8d94f88498a6</update_guid>
+<update_guid_history>a2ece92524f893109b8d8d94f88498a6:-887462755</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Equipment Loan">bea41a2093f49f100195f85bdd03d61b</application>
+<category>customer</category>
+<comments/>
+<name>sys_scope_privilege_9dd33d2193bc93100195f85bdd03d60f</name>
+<payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_scope_privilege"><sys_scope_privilege action="INSERT_OR_UPDATE"><operation>execute</operation><source_scope display_value="Equipment Loan">bea41a2093f49f100195f85bdd03d61b</source_scope><status>allowed</status><sys_class_name>sys_scope_privilege</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-11-26 16:27:29</sys_created_on><sys_id>9dd33d2193bc93100195f85bdd03d60f</sys_id><sys_mod_count>0</sys_mod_count><sys_name>GlideRecord.update</sys_name><sys_package display_value="Equipment Loan" source="x_2138903_equipm_0">bea41a2093f49f100195f85bdd03d61b</sys_package><sys_policy/><sys_scope display_value="Equipment Loan">bea41a2093f49f100195f85bdd03d61b</sys_scope><sys_update_name>sys_scope_privilege_9dd33d2193bc93100195f85bdd03d60f</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-11-26 16:27:29</sys_updated_on><target_name>GlideRecord.update</target_name><target_scope display_value="Global">global</target_scope><target_type>scriptable</target_type></sys_scope_privilege></record_update>]]></payload>
+<payload_hash>991550369</payload_hash>
+<remote_update_set display_value="Equipment Loan - Phase 2-day 2">4a0679f193f817100195f85bdd03d651</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-11-27 11:15:35</sys_created_on>
+<sys_id>8e0679f193f817100195f85bdd03d651</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_recorded_at>1a218aef92b0000001</sys_recorded_at>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-11-27 11:15:35</sys_updated_on>
+<table/>
+<target_name>GlideRecord.update</target_name>
+<type>Cross scope privilege</type>
+<update_domain>global</update_domain>
+<update_guid>d1d33d2119bc9310c4c1dd5a1e4a2712</update_guid>
+<update_guid_history>d1d33d2119bc9310c4c1dd5a1e4a2712:991550369</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Equipment Loan">bea41a2093f49f100195f85bdd03d61b</application>
+<category>customer</category>
+<comments/>
+<name>sys_scope_privilege_c9d33d2193bc93100195f85bdd03d608</name>
+<payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_scope_privilege"><sys_scope_privilege action="INSERT_OR_UPDATE"><operation>execute</operation><source_scope display_value="Equipment Loan">bea41a2093f49f100195f85bdd03d61b</source_scope><status>allowed</status><sys_class_name>sys_scope_privilege</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-11-26 16:27:29</sys_created_on><sys_id>c9d33d2193bc93100195f85bdd03d608</sys_id><sys_mod_count>0</sys_mod_count><sys_name>GlideRecord.setValue</sys_name><sys_package display_value="Equipment Loan" source="x_2138903_equipm_0">bea41a2093f49f100195f85bdd03d61b</sys_package><sys_policy/><sys_scope display_value="Equipment Loan">bea41a2093f49f100195f85bdd03d61b</sys_scope><sys_update_name>sys_scope_privilege_c9d33d2193bc93100195f85bdd03d608</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-11-26 16:27:29</sys_updated_on><target_name>GlideRecord.setValue</target_name><target_scope display_value="Global">global</target_scope><target_type>scriptable</target_type></sys_scope_privilege></record_update>]]></payload>
+<payload_hash>-1921942367</payload_hash>
+<remote_update_set display_value="Equipment Loan - Phase 2-day 2">4a0679f193f817100195f85bdd03d651</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-11-27 11:15:35</sys_created_on>
+<sys_id>c20679f193f817100195f85bdd03d652</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_recorded_at>1a218aef90a0000001</sys_recorded_at>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-11-27 11:15:35</sys_updated_on>
+<table/>
+<target_name>GlideRecord.setValue</target_name>
+<type>Cross scope privilege</type>
+<update_domain>global</update_domain>
+<update_guid>5dd33d21c1bc9310134260134b822f0d</update_guid>
+<update_guid_history>5dd33d21c1bc9310134260134b822f0d:-1921942367</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Equipment Loan">bea41a2093f49f100195f85bdd03d61b</application>
+<category>customer</category>
+<comments/>
+<name>sys_script_include_38a40bb093b813500195f85bdd03d6ff</name>
+<payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_script_include"&gt;&lt;sys_script_include action="INSERT_OR_UPDATE"&gt;&lt;access&gt;package_private&lt;/access&gt;&lt;active&gt;true&lt;/active&gt;&lt;api_name&gt;x_2138903_equipm_0.LoanValidator&lt;/api_name&gt;&lt;caller_access/&gt;&lt;client_callable&gt;false&lt;/client_callable&gt;&lt;description/&gt;&lt;mobile_callable&gt;false&lt;/mobile_callable&gt;&lt;name&gt;LoanValidator&lt;/name&gt;&lt;sandbox_callable&gt;false&lt;/sandbox_callable&gt;&lt;script&gt;&lt;![CDATA[var LoanValidator = Class.create();
+LoanValidator.prototype = {
+    initialize: function() {},
+    //método que pergunta se o equipamento está disponivel ou não
+    isEquipmentAvailable: function(equipmentId) { // recebe o sysID do equipamento
+        var equipment = new GlideRecord('x_2138903_equipm_0_equipment'); //preparar a consulta à tabela Equipment.
+
+        if (!equipment.get(equipmentId)) { // procura o equipamento pelo sysID, o ! faz entrar no bloco se a pesquisa falhar
+            return false; // termina o método e devolve false porque não encontrou o equipamento.
+        } // Se encontrou o equipamento, continua na linha seguinte.
+
+        return equipment.getValue('status') === 'Available'; // Lê o estado do equipamento e compara o valor exato guardado. // lê o campo "state" e devolve true se o valor for "Available" ou false se for diferente.
+    }, // fecha o método isEquipmentAvailable
+
+    //método que pergunta se já existe outro empréstimo ativo deste equipamento que coincida com as datas do novo pedido.
+
+    hasOverLap: function(equipmentId, start, end, excludeLoanId) { //recebe o equipamento, as datas do pedido e, numa edição, o ID do empréstimo atual.
+
+        var loan = new GlideRecord('x_2138903_equipm_0_loan') //pesquisa na tabela loan
+
+        loan.addQuery('equipment', equipmentId); //procura apenas empréstimos do mesmo equipamento.
+        loan.addQuery('state', 'IN', 'approved', 'on_loan'); // considera approved e on loan como estados que reservam o equipamento
+        loan.addQuery('start_date', '&lt;=', end); // o empréstimo existente começa antes ou no último dia do novo pedido.
+        loan.addQuery('expected_return_date', '&gt;=', start); // a devolução prevista ocorre no primeiro dia do novo pedido ou depois.
+
+        if (excludeLoanId) { //verifica se recebemos o ID de um emprestimo que está a ser editado
+            loan.addQuery('sys_id', "!=", excludeLoanId); // exclui esse empréstimo para ele não entrar em conflito proprio.
+        } //termina o filtro especifico.
+
+        loan.setLimit(1); // basta encontrar um empréstimo que cumpra todos os filtros 
+        loan.query(); // executa a pesquisa na tabela loan
+        return loan.hasNext(); // devolve true se encontrou um conflito e false se não encontrou nenhum
+    },
+    //método que pergunta quantos empréstimos ativos já tem esta pessoa
+
+    countActiveLoans: function(userId, excludeLoanId) { // recebe o sys_id do utilizador e, numa edição, o sysId do empréstimo atual
+        var loans = new GlideAggregate('x_2138903_equipm_0_loan'); // prepara uma contagem na tabela loan
+        loans.addQuery('requester', userId); //considera apenas os emprestimos pedidos por esta pessoa
+        loans.addQuery('state', 'In', 'approved,on_loan'); //conta os emprestimos aprovados ou já entregues.
+
+        if (excludeLoanId) { // numa edição, verifica se recebemos o ID do emprestimo atual
+            loans.addQuery('sys_id', '!=', excludeLoanId); // exclui esse emprestimo para contar apenas os outros
+        } // termina o filtro especifico
+
+        loans.addAggregate('COUNT'); // pede à base de dados o numero de registos que cumprem os filtros
+        loans.query(); // executa a consulta
+
+        if (loans.next()) { // avança para a linha que contem o resultado de contagem
+            return parseInt(loans.getAggregate('COUNT', 10)); // lê o total e converte-o de texto para um numero inteiro
+        } // termina a leitura do resultado
+
+        return 0; // se a consulta nao devolver uma linha de resultado, devolve zero.
+    },
+    type: 'LoanValidator'
+};]]&gt;&lt;/script&gt;&lt;sys_class_name&gt;sys_script_include&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-11-24 14:45:23&lt;/sys_created_on&gt;&lt;sys_id&gt;38a40bb093b813500195f85bdd03d6ff&lt;/sys_id&gt;&lt;sys_mod_count&gt;3&lt;/sys_mod_count&gt;&lt;sys_name&gt;LoanValidator&lt;/sys_name&gt;&lt;sys_package display_value="Equipment Loan" source="x_2138903_equipm_0"&gt;bea41a2093f49f100195f85bdd03d61b&lt;/sys_package&gt;&lt;sys_policy&gt;read&lt;/sys_policy&gt;&lt;sys_scope display_value="Equipment Loan"&gt;bea41a2093f49f100195f85bdd03d61b&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_script_include_38a40bb093b813500195f85bdd03d6ff&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-11-26 16:23:25&lt;/sys_updated_on&gt;&lt;/sys_script_include&gt;&lt;/record_update&gt;</payload>
+<payload_hash>2124706513</payload_hash>
+<remote_update_set display_value="Equipment Loan - Phase 2-day 2">4a0679f193f817100195f85bdd03d651</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-11-27 11:15:35</sys_created_on>
+<sys_id>c60679f193f817100195f85bdd03d653</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_recorded_at>1a218ab40170000001</sys_recorded_at>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-11-27 11:15:35</sys_updated_on>
+<table/>
+<target_name>LoanValidator</target_name>
+<type>Script Include</type>
+<update_domain>global</update_domain>
+<update_guid>61e2b9ad717c93109e2c5212f680481c</update_guid>
+<update_guid_history>61e2b9ad717c93109e2c5212f680481c:2124706513,c3b4237cb17c1350834e9f866a2a922b:2087322477,85d357bce1f81350fa93e52986bbd678:1510191733,c64903f88bb81350e4f56695a239b01e:1785677276</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+</unload>

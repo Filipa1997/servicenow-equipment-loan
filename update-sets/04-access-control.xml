@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?><unload unload_date="2026-11-27 11:15:55">
+<sys_remote_update_set action="INSERT_OR_UPDATE">
+<application display_value="Equipment Loan">bea41a2093f49f100195f85bdd03d61b</application>
+<application_name>Equipment Loan</application_name>
+<application_scope>x_2138903_equipm_0</application_scope>
+<application_version>1.0.0</application_version>
+<collisions/>
+<commit_date/>
+<deleted/>
+<description/>
+<inserted/>
+<name>Equipment Loan - Phase 4</name>
+<origin_sys_id/>
+<parent display_value=""/>
+<release_date/>
+<remote_base_update_set display_value=""/>
+<remote_parent_id/>
+<remote_sys_id>c1dc312d93bc93100195f85bdd03d658</remote_sys_id>
+<state>loaded</state>
+<summary/>
+<sys_class_name>sys_remote_update_set</sys_class_name>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-11-27 11:15:54</sys_created_on>
+<sys_id>a616fd7d93b817100195f85bdd03d6b0</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-11-27 11:15:54</sys_updated_on>
+<update_set display_value=""/>
+<update_source display_value=""/>
+<updated/>
+</sys_remote_update_set>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Equipment Loan">bea41a2093f49f100195f85bdd03d61b</application>
+<category>customer</category>
+<comments/>
+<name>sys_script_6d9d657d93b817100195f85bdd03d6d1</name>
+<payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sys_script"&gt;&lt;sys_script action="INSERT_OR_UPDATE"&gt;&lt;abort_action&gt;false&lt;/abort_action&gt;&lt;access&gt;package_private&lt;/access&gt;&lt;action_delete&gt;false&lt;/action_delete&gt;&lt;action_insert&gt;true&lt;/action_insert&gt;&lt;action_query&gt;false&lt;/action_query&gt;&lt;action_update&gt;true&lt;/action_update&gt;&lt;active&gt;true&lt;/active&gt;&lt;add_message&gt;false&lt;/add_message&gt;&lt;advanced&gt;true&lt;/advanced&gt;&lt;change_fields&gt;false&lt;/change_fields&gt;&lt;client_callable&gt;false&lt;/client_callable&gt;&lt;collection&gt;x_2138903_equipm_0_loan&lt;/collection&gt;&lt;condition/&gt;&lt;description/&gt;&lt;execute_function&gt;false&lt;/execute_function&gt;&lt;filter_condition/&gt;&lt;is_rest&gt;false&lt;/is_rest&gt;&lt;message/&gt;&lt;name&gt;Restrict requester loan changes&lt;/name&gt;&lt;order&gt;50&lt;/order&gt;&lt;priority&gt;100&lt;/priority&gt;&lt;rest_method/&gt;&lt;rest_method_text/&gt;&lt;rest_service/&gt;&lt;rest_service_text/&gt;&lt;rest_variables/&gt;&lt;role_conditions/&gt;&lt;script&gt;&lt;![CDATA[(function executeRule(current, previous) {
+    var draft = 'draft'; // Confirma o Value de Draft na tua PDI.
+    var pending = 'pending_approval'; // Confirma o Value de Pending approval.
+
+    var isManager = gs.hasRole('x_2138903_equipm_0.manager'); // Verifica se é gestor da app.
+    var isAppAdmin = gs.hasRole('x_2138903_equipm_0.admin'); // Verifica se é administrador da app.
+
+    if (isManager || isAppAdmin) { // Estes roles podem gerir os pedidos.
+        return; // As restantes regras continuam a validar datas, disponibilidade e sobreposições.
+    }
+
+    var userId = gs.getUserID(); // Identifica quem está a tentar gravar.
+    var isInsert = current.operation() === 'insert'; // Distingue um pedido novo de uma edição.
+    var newState = current.getValue('state'); // Lê o estado que a pessoa pretende gravar.
+
+    if (current.getValue('requester') !== userId) { // O requester só pode gravar pedidos em seu nome.
+        gs.addErrorMessage('You can only save loan requests for yourself.');
+        current.setAbortAction(true);
+        return;
+    }
+
+    if (!isInsert &amp;&amp; (previous.getValue('requester') !== userId ||
+                      previous.getValue('state') !== draft)) { // Numa edição, verifica de quem era o pedido e em que estado estava.
+        gs.addErrorMessage('You can only edit your own draft loan requests.');
+        current.setAbortAction(true);
+        return;
+    }
+
+    if (newState !== draft &amp;&amp; newState !== pending) { // O requester pode guardar o rascunho ou enviá-lo para aprovação.
+        gs.addErrorMessage('You can save a draft or submit it for approval.');
+        current.setAbortAction(true);
+    }
+})(current, previous);]]&gt;&lt;/script&gt;&lt;sys_class_name&gt;sys_script&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-11-27 10:39:42&lt;/sys_created_on&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path&gt;/&lt;/sys_domain_path&gt;&lt;sys_id&gt;6d9d657d93b817100195f85bdd03d6d1&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;Restrict requester loan changes&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="Equipment Loan" source="x_2138903_equipm_0"&gt;bea41a2093f49f100195f85bdd03d61b&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Equipment Loan"&gt;bea41a2093f49f100195f85bdd03d61b&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_script_6d9d657d93b817100195f85bdd03d6d1&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-11-27 10:39:42&lt;/sys_updated_on&gt;&lt;template/&gt;&lt;when&gt;before&lt;/when&gt;&lt;/sys_script&gt;&lt;sys_translated_text action="delete_multiple" query="documentkey=6d9d657d93b817100195f85bdd03d6d1"/&gt;&lt;/record_update&gt;</payload>
+<payload_hash>-1329026349</payload_hash>
+<remote_update_set display_value="Equipment Loan - Phase 4">a616fd7d93b817100195f85bdd03d6b0</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-11-27 11:15:54</sys_created_on>
+<sys_id>2216fd7d93b817100195f85bdd03d6b1</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_recorded_at>1a21c96ec880000001</sys_recorded_at>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-11-27 11:15:54</sys_updated_on>
+<table>x_2138903_equipm_0_loan</table>
+<target_name>Restrict requester loan changes</target_name>
+<type>Business Rule</type>
+<update_domain>global</update_domain>
+<update_guid>e8dd2d7dceb817106942c801619707b0</update_guid>
+<update_guid_history>e8dd2d7dceb817106942c801619707b0:-1329026349</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Equipment Loan">bea41a2093f49f100195f85bdd03d61b</application>
+<category>customer</category>
+<comments/>
+<name>sys_security_acl_a42d0ef893f013500195f85bdd03d60d</name>
+<payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl"><sys_security_acl action="INSERT_OR_UPDATE"><active>true</active><admin_overrides>true</admin_overrides><advanced>false</advanced><applies_to/><condition/><controlled_by_refs/><decision_type>allow</decision_type><description>Allow app admins and managers to read all equipment loans.</description><local_or_existing>Existing</local_or_existing><name>x_2138903_equipm_0_loan</name><operation display_value="read">read</operation><script/><security_attribute/><sys_class_name>sys_security_acl</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-11-24 10:22:35</sys_created_on><sys_id>a42d0ef893f013500195f85bdd03d60d</sys_id><sys_mod_count>3</sys_mod_count><sys_name>x_2138903_equipm_0_loan</sys_name><sys_package display_value="Equipment Loan" source="x_2138903_equipm_0">bea41a2093f49f100195f85bdd03d61b</sys_package><sys_policy/><sys_scope display_value="Equipment Loan">bea41a2093f49f100195f85bdd03d61b</sys_scope><sys_update_name>sys_security_acl_a42d0ef893f013500195f85bdd03d60d</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-11-27 10:32:04</sys_updated_on><type display_value="record">record</type></sys_security_acl></record_update>]]></payload>
+<payload_hash>-1630561854</payload_hash>
+<remote_update_set display_value="Equipment Loan - Phase 4">a616fd7d93b817100195f85bdd03d6b0</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-11-27 11:15:54</sys_created_on>
+<sys_id>2a16b97d93f817100195f85bdd03d6ba</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_recorded_at>1a21c8ff0180000001</sys_recorded_at>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-11-27 11:15:54</sys_updated_on>
+<table>x_2138903_equipm_0_loan</table>
+<target_name>x_2138903_equipm_0_loan</target_name>
+<type>Access Control</type>
+<update_domain>global</update_domain>
+<update_guid>2c1c69b9fbb81710921574ef10d49f7c</update_guid>
+<update_guid_history>2c1c69b9fbb81710921574ef10d49f7c:-1630561854,ec2d0ef8aaf013503a769a629124a711:501112714</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Equipment Loan">bea41a2093f49f100195f85bdd03d61b</application>
+<category>customer</category>
+<comments/>
+<name>sys_security_acl_202d0ef893f013500195f85bdd03d63a</name>
+<payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl"><sys_security_acl action="INSERT_OR_UPDATE"><active>true</active><admin_overrides>true</admin_overrides><advanced>false</advanced><applies_to/><condition table="x_2138903_equipm_0_loan">requesterDYNAMIC90d1921e5f510100a9ad2572f2b477fe^state=draft^EQ<item endquery="false" field="requester" goto="false" newquery="false" operator="DYNAMIC" or="false" value="90d1921e5f510100a9ad2572f2b477fe"/><item display_value="Draft" endquery="false" field="state" goto="false" newquery="false" operator="=" or="false" value="draft"/><item endquery="true" field="" goto="false" newquery="false" operator="=" or="false" value=""/></condition><controlled_by_refs/><decision_type>allow</decision_type><description>Allow write for records in x_2138903_equipm_0_loan, for users with role x_2138903_equipm_0.user, and if the ACL condition (requesterDYNAMIC90d1921e5f510100a9ad2572f2b477fe^state=draft^EQ) evaluates to true.</description><local_or_existing>Existing</local_or_existing><name>x_2138903_equipm_0_loan</name><operation display_value="write">write</operation><script/><security_attribute/><sys_class_name>sys_security_acl</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-11-24 10:22:36</sys_created_on><sys_id>202d0ef893f013500195f85bdd03d63a</sys_id><sys_mod_count>3</sys_mod_count><sys_name>x_2138903_equipm_0_loan</sys_name><sys_package display_value="Equipment Loan" source="x_2138903_equipm_0">bea41a2093f49f100195f85bdd03d61b</sys_package><sys_policy/><sys_scope display_value="Equipment Loan">bea41a2093f49f100195f85bdd03d61b</sys_scope><sys_update_name>sys_security_acl_202d0ef893f013500195f85bdd03d63a</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-11-27 10:34:00</sys_updated_on><type display_value="record">record</type></sys_security_acl></record_update>]]></payload>
+<payload_hash>-1775454426</payload_hash>
+<remote_update_set display_value="Equipment Loan - Phase 4">a616fd7d93b817100195f85bdd03d6b0</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-11-27 11:15:54</sys_created_on>
+<sys_id>6616fd7d93b817100195f85bdd03d6b1</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_recorded_at>1a21c91b4cb0000001</sys_recorded_at>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-11-27 11:15:54</sys_updated_on>
+<table>x_2138903_equipm_0_loan</table>
+<target_name>x_2138903_equipm_0_loan</target_name>
+<type>Access Control</type>
+<update_domain>global</update_domain>
+<update_guid>898ca5f96ab817101dafa9589ee11a85</update_guid>
+<update_guid_history>898ca5f96ab817101dafa9589ee11a85:-1775454426,202d0ef836f01350aaa8baf1e289a14b:-745502706</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Equipment Loan">bea41a2093f49f100195f85bdd03d61b</application>
+<category>customer</category>
+<comments/>
+<name>sys_security_acl_role_af8ce5f993b817100195f85bdd03d6d5</name>
+<payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl_role"><sys_security_acl_role action="INSERT_OR_UPDATE"><sys_class_name>sys_security_acl_role</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-11-27 10:34:31</sys_created_on><sys_id>af8ce5f993b817100195f85bdd03d6d5</sys_id><sys_mod_count>0</sys_mod_count><sys_name>x_2138903_equipm_0_loan.x_2138903_equipm_0.manager</sys_name><sys_package display_value="Equipment Loan" source="x_2138903_equipm_0">bea41a2093f49f100195f85bdd03d61b</sys_package><sys_policy/><sys_scope display_value="Equipment Loan">bea41a2093f49f100195f85bdd03d61b</sys_scope><sys_security_acl display_value="x_2138903_equipm_0_loan">ec2d0ef893f013500195f85bdd03d645</sys_security_acl><sys_update_name>sys_security_acl_role_af8ce5f993b817100195f85bdd03d6d5</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-11-27 10:34:31</sys_updated_on><sys_user_role display_value="x_2138903_equipm_0.manager" name="x_2138903_equipm_0.manager">3b1822bc93b413500195f85bdd03d680</sys_user_role></sys_security_acl_role></record_update>]]></payload>
+<payload_hash>1280362023</payload_hash>
+<remote_update_set display_value="Equipment Loan - Phase 4">a616fd7d93b817100195f85bdd03d6b0</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-11-27 11:15:54</sys_created_on>
+<sys_id>6e16b97d93f817100195f85bdd03d6ba</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_recorded_at>1a21c922cfa0000001</sys_recorded_at>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-11-27 11:15:54</sys_updated_on>
+<table>x_2138903_equipm_0_loan</table>
+<target_name>x_2138903_equipm_0_loan.x_2138903_equipm_0.manager</target_name>
+<type>Access Roles</type>
+<update_domain>global</update_domain>
+<update_guid>acac69f921b817103a0e05de3d7173ef</update_guid>
+<update_guid_history>acac69f921b817103a0e05de3d7173ef:1280362023</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Equipment Loan">bea41a2093f49f100195f85bdd03d61b</application>
+<category>customer</category>
+<comments/>
+<name>sys_security_acl_role_d9eaa53993b817100195f85bdd03d6fa</name>
+<payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl_role"><sys_security_acl_role action="INSERT_OR_UPDATE"><sys_class_name>sys_security_acl_role</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-11-27 10:32:04</sys_created_on><sys_id>d9eaa53993b817100195f85bdd03d6fa</sys_id><sys_mod_count>0</sys_mod_count><sys_name>x_2138903_equipm_0_loan.x_2138903_equipm_0.manager</sys_name><sys_package display_value="Equipment Loan" source="x_2138903_equipm_0">bea41a2093f49f100195f85bdd03d61b</sys_package><sys_policy/><sys_scope display_value="Equipment Loan">bea41a2093f49f100195f85bdd03d61b</sys_scope><sys_security_acl display_value="x_2138903_equipm_0_loan">a42d0ef893f013500195f85bdd03d60d</sys_security_acl><sys_update_name>sys_security_acl_role_d9eaa53993b817100195f85bdd03d6fa</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-11-27 10:32:04</sys_updated_on><sys_user_role display_value="x_2138903_equipm_0.manager" name="x_2138903_equipm_0.manager">3b1822bc93b413500195f85bdd03d680</sys_user_role></sys_security_acl_role></record_update>]]></payload>
+<payload_hash>34760927</payload_hash>
+<remote_update_set display_value="Equipment Loan - Phase 4">a616fd7d93b817100195f85bdd03d6b0</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-11-27 11:15:54</sys_created_on>
+<sys_id>a216b97d93f817100195f85bdd03d6bb</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_recorded_at>1a21c8fefb80000001</sys_recorded_at>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-11-27 11:15:54</sys_updated_on>
+<table>x_2138903_equipm_0_loan</table>
+<target_name>x_2138903_equipm_0_loan.x_2138903_equipm_0.manager</target_name>
+<type>Access Roles</type>
+<update_domain>global</update_domain>
+<update_guid>6c1c69b90fb81710ce38de200cb73872</update_guid>
+<update_guid_history>6c1c69b90fb81710ce38de200cb73872:34760927</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Equipment Loan">bea41a2093f49f100195f85bdd03d61b</application>
+<category>customer</category>
+<comments/>
+<name>sys_security_acl_642d0ef893f013500195f85bdd03d601</name>
+<payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl"><sys_security_acl action="INSERT_OR_UPDATE"><active>true</active><admin_overrides>true</admin_overrides><advanced>false</advanced><applies_to/><condition table="x_2138903_equipm_0_loan">requesterDYNAMIC90d1921e5f510100a9ad2572f2b477fe^EQ<item endquery="false" field="requester" goto="false" newquery="false" operator="DYNAMIC" or="false" value="90d1921e5f510100a9ad2572f2b477fe"/><item endquery="true" field="" goto="false" newquery="false" operator="=" or="false" value=""/></condition><controlled_by_refs/><decision_type>allow</decision_type><description>Allow read for records in x_2138903_equipm_0_loan, for users with role x_2138903_equipm_0.user, and if the ACL condition (requesterDYNAMIC90d1921e5f510100a9ad2572f2b477fe^EQ) evaluates to true.</description><local_or_existing>Existing</local_or_existing><name>x_2138903_equipm_0_loan</name><operation display_value="read">read</operation><script/><security_attribute/><sys_class_name>sys_security_acl</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-11-24 10:22:35</sys_created_on><sys_id>642d0ef893f013500195f85bdd03d601</sys_id><sys_mod_count>3</sys_mod_count><sys_name>x_2138903_equipm_0_loan</sys_name><sys_package display_value="Equipment Loan" source="x_2138903_equipm_0">bea41a2093f49f100195f85bdd03d61b</sys_package><sys_policy/><sys_scope display_value="Equipment Loan">bea41a2093f49f100195f85bdd03d61b</sys_scope><sys_update_name>sys_security_acl_642d0ef893f013500195f85bdd03d601</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-11-27 10:26:37</sys_updated_on><type display_value="record">record</type></sys_security_acl></record_update>]]></payload>
+<payload_hash>1375863153</payload_hash>
+<remote_update_set display_value="Equipment Loan - Phase 4">a616fd7d93b817100195f85bdd03d6b0</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-11-27 11:15:54</sys_created_on>
+<sys_id>e216b97d93f817100195f85bdd03d6ba</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_recorded_at>1a21c8af3810000001</sys_recorded_at>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-11-27 11:15:54</sys_updated_on>
+<table>x_2138903_equipm_0_loan</table>
+<target_name>x_2138903_equipm_0_loan</target_name>
+<type>Access Control</type>
+<update_domain>global</update_domain>
+<update_guid>7cda253958b81710b820ea8835a73f72</update_guid>
+<update_guid_history>7cda253958b81710b820ea8835a73f72:1375863153,ac2d0ef80af013504ac34a7bfa144f05:501112714</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Equipment Loan">bea41a2093f49f100195f85bdd03d61b</application>
+<category>customer</category>
+<comments/>
+<name>sys_scope_privilege_1dbfe57193f817100195f85bdd03d661</name>
+<payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_scope_privilege"><sys_scope_privilege action="INSERT_OR_UPDATE"><operation>execute</operation><source_scope display_value="Equipment Loan">bea41a2093f49f100195f85bdd03d61b</source_scope><status>allowed</status><sys_class_name>sys_scope_privilege</sys_class_name><sys_created_by>abel.tuter</sys_created_by><sys_created_on>2026-11-27 10:47:57</sys_created_on><sys_id>1dbfe57193f817100195f85bdd03d661</sys_id><sys_mod_count>0</sys_mod_count><sys_name>Glide API: user roles and groups</sys_name><sys_package display_value="Equipment Loan" source="x_2138903_equipm_0">bea41a2093f49f100195f85bdd03d61b</sys_package><sys_policy/><sys_scope display_value="Equipment Loan">bea41a2093f49f100195f85bdd03d61b</sys_scope><sys_update_name>sys_scope_privilege_1dbfe57193f817100195f85bdd03d661</sys_update_name><sys_updated_by>abel.tuter</sys_updated_by><sys_updated_on>2026-11-27 10:47:57</sys_updated_on><target_name>Glide API: user roles and groups</target_name><target_scope display_value="Global">global</target_scope><target_type>scriptable</target_type></sys_scope_privilege></record_update>]]></payload>
+<payload_hash>1263282881</payload_hash>
+<remote_update_set display_value="Equipment Loan - Phase 4">a616fd7d93b817100195f85bdd03d6b0</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-11-27 11:15:54</sys_created_on>
+<sys_id>ea16fd7d93b817100195f85bdd03d6b0</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_recorded_at>1a21c9e7a3b0000001</sys_recorded_at>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-11-27 11:15:54</sys_updated_on>
+<table/>
+<target_name>Glide API: user roles and groups</target_name>
+<type>Cross scope privilege</type>
+<update_domain>global</update_domain>
+<update_guid>9dbfe571d4f817103f531c9f05fd0064</update_guid>
+<update_guid_history>9dbfe571d4f817103f531c9f05fd0064:1263282881</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+</unload>
